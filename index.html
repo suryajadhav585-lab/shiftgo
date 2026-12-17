@@ -24,49 +24,45 @@ label{font-weight:bold;font-size:14px}
 <input id="search" placeholder="🔍 शोधा..." onkeyup="render(this.value)">
 <div id="list"></div>
 <input id="custom" placeholder="इतर सामान लिहा...">
-<button class="btn" style="background:#ff9800" onclick="addCustom()">+ हे सामान Add करा</button>
+<button class="btn" style="background:#ff9800" onclick="addCustom()">+ Add करा</button>
 <p><b>निवडलेले:</b> <span id="selected">काही नाही</span></p>
-<div class="price">💰 अंदाजे खर्च: <span id="price">Rs. 0</span><br><span id="oldPrice" style="font-size:14px;color:red;text-decoration:line-through"></span><br><span style="font-size:13px;font-weight:normal">* हा फक्त अंदाज आहे</span></div>
-
-<div class="offer" id="offerBox">
-<p style="margin:0;font-size:18px;font-weight:bold;color:green">😟 Rate jast vatatoy ka?</p>
-<p style="font-size:14px">Kahi tension gheu naka! Khali dabva - lagech Discount milel!</p>
-<button class="btn" style="background:#e91e63" onclick="giveDiscount(500)">🎁 500 Rs. Discount Gya</button>
-<button class="btn" style="background:#9c27b0;margin-top:8px" onclick="giveDiscount(1000)">🔥 1000 Rs. Discount Gya - Aajcha Offer!</button>
-<p style="font-size:12px;margin-top:8px">Coupon Code: <b>SHIFT500</b> / <b>SHIFT1000</b></p>
-<input id="coupon" placeholder="Coupon Code taka - SHIFT500">
+<div class="price">💰 अंदाजे खर्च: <span id="price">Rs. 0</span><br><span id="oldPrice" style="font-size:14px;color:red;text-decoration:line-through"></span></div>
+<div class="offer">
+<p style="margin:0;font-weight:bold;color:green">😟 Rate jast vatatoy ka?</p>
+<button class="btn" style="background:#e91e63" onclick="giveDiscount(500)">🎁 500 Discount Gya</button>
+<button class="btn" style="background:#9c27b0;margin-top:8px" onclick="giveDiscount(1000)">🔥 1000 Discount Gya</button>
+<input id="coupon" placeholder="Coupon - SHIFT500">
 <button class="btn" style="background:green;margin-top:5px" onclick="applyCoupon()">✅ Coupon Lava</button>
 <p id="discountMsg" style="color:green;font-weight:bold"></p>
 </div>
-
 </div>
 <div class="box">
 <h2>📍 माहिती</h2>
-<input id="custName" placeholder="तुमचे नाव"><input id="custPhone" placeholder="मोबाईल नंबर">
-<input placeholder="कुठून? - पूर्ण पत्ता">
-<label>कुठून - कितवा मजला?</label>
-<select id="fromFloor" onchange="calc()"><option value="0">Ground Floor</option><option value="1">1st Floor</option><option value="2">2nd Floor</option><option value="3">3rd Floor</option><option value="4">4th Floor</option><option value="5">5th Floor</option><option value="6">6th Floor</option><option value="7">7th Floor+</option></select>
-<label>कुठून - Lift आहे का?</label>
-<select id="fromLift" onchange="calc()"><option value="0">✅ हो - Lift आहे</option><option value="1">❌ नाही - Lift नाही</option><option value="0">🛗 Lift आहे पण छोटी आहे</option></select>
-<input placeholder="कुठे? - पूर्ण पत्ता">
-<label>कुठे - कितवा मजला?</label>
-<select id="toFloor" onchange="calc()"><option value="0">Ground Floor</option><option value="1">1st Floor</option><option value="2">2nd Floor</option><option value="3">3rd Floor</option><option value="4">4th Floor</option><option value="5">5th Floor</option><option value="6">6th Floor</option><option value="7">7th Floor+</option></select>
-<label>कुठे - Lift आहे का?</label>
-<select id="toLift" onchange="calc()"><option value="0">✅ हो - Lift आहे</option><option value="1">❌ नाही - Lift नाही</option><option value="0">🛗 Lift आहे पण छोटी आहे</option></select>
+<input id="custName" placeholder="नाव"><input id="custPhone" placeholder="मोबाईल नंबर">
+<input placeholder="कुठून?">
+<label>कुठून - मजला?</label>
+<select id="fromFloor" onchange="calc()"><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6+</option></select>
+<label>Lift?</label>
+<select id="fromLift" onchange="calc()"><option value="0">Ho</option><option value="1">Nahi</option></select>
+<input placeholder="कुठे?">
+<label>कुठे - मजला?</label>
+<select id="toFloor" onchange="calc()"><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6+</option></select>
+<label>Lift?</label>
+<select id="toLift" onchange="calc()"><option value="0">Ho</option><option value="1">Nahi</option></select>
 <input type="date">
-<button class="btn" style="background:#25D366" onclick="bookNow()">📱 WhatsApp var Discount Price ne Book Kara</button>
-<p style="text-align:center;font-size:13px">Call karun pan Discount milvel - 📞 8378954704</p>
+<button class="btn" style="background:#25D366" onclick="bookNow()">📱 WhatsApp var Book Kara</button>
+<p style="text-align:center;font-size:13px">📞 8378954704</p>
 </div>
 <script>
 let items=["Bed Single","Bed Double","Bed King Size","Mattress Single","Mattress Double","Ushi / Pillow","Blanket / Rajai","Bedsheet / Chadar","Bedside Lamp","Bean Bag","Jhula / Swing","Almari Wooden","Almari Steel","Almari 2 Door","Almari 3 Door","Dressing Table","Mirror / Arsa","Side Table","Study Table","Book Shelf","Wardrobe","Shoe Rack","Safe / Tijori","Sofa 3 Seater","Sofa 2 Seater","Sofa Single","Sofa Cum Bed","Centre Table","TV 32 inch","TV 43 inch","TV 55 inch","TV 65 inch","TV Stand","Pooja Mandir Chhota","Pooja Mandir Motha","Showpiece","Curtain / Parda","Carpet / Satranji","Fan Ceiling","Fan Table","Wall Clock","Photo Frame","Torch","Extension Board","Fridge Single Door","Fridge Double Door","Fridge Mini","Gas Stove 2 Burner","Gas Stove 4 Burner","Gas Cylinder / Slender","Gas Cylinder Chhota","Gas Lighter","Mixer / Grinder","Bhande Set","Dabba Set","Pressure Cooker","Kadhai","Tawa","Dining Table 4 Seater","Dining Table 6 Seater","Khurchi Plastic","Khurchi Wooden","Water Filter / RO","Water Drum 200L","Water Drum 500L","Water Tank / Sintex Tanki","Cooler","Microwave / Oven","Chimney","Dishwasher","Toaster","Dustbin / Kachra Dabba","Washing Machine Front","Washing Machine Top","AC Split","AC Window","Inverter + Battery","Inverter Battery","UPS","Stabilizer","Iron / Istri","Vacuum Cleaner","Geyser","Bathroom Stool","Bucket / Badli","Mug","Pipe","Motor","Suitcase Chhoti","Suitcase Medium","Suitcase Mothi","Peti / Trunk Loha","Peti / Trunk Plastic","Kapdach Bag","School Bag","Travel Bag","Gunny Bags / Pote","Caret / Crate Plastic","Caret / Crate Wooden","Kokri / Tokri","Basket Kapde","Pani Bottle 20L Jar","Pani Bottle 1L","Water Can","Books / Pustake","Cycle Chhoti","Cycle Mothi","Bike","Scooter","Helmet","Computer","Laptop","Printer","Office Table","Office Chair","Baby Bed / Palna","Aquarium","Flower Pots / Kundi","Boxes / Carton","Drum Plastic","Broom / Zhadu","Ladder / Shidi","Sewing Machine","Harmonium","Tabla","Guitar","Tarpaulin / Tadpatri","Jhade / Rope","Pet Cage","Dog House","Chhoti Gadi / Car Toy","Truck Toy","JCB Toy","Tractor Toy","Remote Wali Gadi","Battery Wali Gadi","Tricycle / Teen Chaki Cycle","Scooter Chhota Toy","Train Set Toy","Teddy Bear Chhota","Teddy Bear Motha","Doll / Bahuli","Barbie Doll","Soft Elephant","Soft Dog Toy","Soft Rabbit","Pillow Toy","Blocks / Thokle","Lego Set","Puzzle Toy","Shape Sorter","Abacus / Moti","Counting Toys","Drawing Board","Slate","Colour Book","Ball Chhota","Ball Motha","Football","Cricket Bat-Ball","Badminton","Skipping Rope","Ring Toy","Frisbee","Water Gun / Pichkari","Bubble Toy","Kite / Patang","Chhota Drum","Piano Toy / Keyboard","Chhota Harmonium Toy","Jhunka","Kitchen Set Toy","Doctor Set Toy","Tool Set Toy","Baby Walker","Tent House","Chhota Ghar Toy","Lakdi Palna","Loha Palna","Steel Palna","Plastic Palna","Electric Palna / Auto Swing","Battery Palna","Jhula Palna","Cradle Palna","Baby Bed / Baby Cot","Baby Mattress / Gadi","Baby Mosquito Net","Baby Blanket","Baby Stroller / Pram","Baby Carrier","Baby Bath Tub","Baby Chair / High Chair","Baby Potty","Baby Bag","Plastic Chair","Plastic Chair with Handle","Wooden Chair","Wooden Chair with Cushion","Steel Chair","Iron Chair","Folding Chair Plastic","Folding Chair Steel","Folding Chair Wooden","Non-Folding Chair","Folding Stool","Non-Folding Stool","Revolving Chair","Computer Chair","Boss Chair","Baby High Chair","Baby Chair Plastic Chhoti","Study Chair","Beach Chair","Rocking Chair","Garden Chair","Dining Table 4 Seater Wooden","Dining Table 6 Seater Wooden","Dining Table Plastic","Dining Table Glass Top","Folding Table Plastic","Folding Table Steel","Folding Table Wooden","Folding Table Chhota","Non-Folding Table","Folding Study Table","Non-Folding Study Table","Computer Table","Study Table with Drawer","Laptop Table / Bed Table","Centre Table Wooden","Centre Table Glass","Corner Table","Kitchen Table","Gas Table / Stove Table","Kapde Sukavaycha Stand","Cloth Dryer Stand","Folding Cloth Stand","Steel Cloth Stand","Plastic Cloth Stand","Hanger","Hanger Set 6","Hanger Set 12","Kapde Latkavaychi Dori","Cloth Line / Wire","Wall Hanger / Khunti","Almari Hanger Rod","Counter Table","Dukan Rack","Showcase Kach","Weighing Kata","Cash Box","Deep Freezer","Dukan Fridge","Board / Banner","Display Stand","Bill Machine","Dukan Khurchi","Dukan Table","Mandap Saman","Decoration Saman","Speaker Motha","Speaker Chhota","DJ System","DJ Light","Stage Light","Fancy Light","Chair Cover","Table Cover","Flower Decoration","Carpet Lagnacha","Tent / Shamiyana","Cooler Motha","Generator","Mic / Mike","Amplifier","LED Screen","Samai","Ghanta","Kalash","Pooja Thali","Murti Ganpati","Murti Lakshmi","Aarti Book","Havan Kund","Dhoop Stand","Agarbatti Stand","Pooja Asan","Bench","Blackboard","Xerox Machine","Hospital Bed","Wheelchair","Stretcher","Oxygen Cylinder","BP Machine","First Aid Box","School Desk","Teacher Table","White Board","Projector","Printer Motha","Scanner","File Rack","Almirah Office","Drill Machine","Shidi Mothi","Pani Motor","Pipe Set","Sanas","Hammer","Pechkas","Pana Set","Screwdriver Set","Cutter","Welding Machine","Ladder Aluminium","Chaha Cup Set","Taat / Plate Set","Vati Set","Chamcha Set","Kadai Mothi","Kadai Chhoti","Cooker 5L","Cooker 3L","Tawa Motha","Tawa Chhota","Chalni","Polpat / Latne","Chaha Gani","Chaha Kettle","Bottle Set","Tiffin Box","Karchi","Palta","Jhara","Chaku Set","Kisni","Mixer Jar","Bhande Chhote","Bhande Mothi","Dabba Chhota","Dabba Motha","Bambu Shidi","Lakdi Shidi","Loha Shidi","Steel Shidi","Aluminium Shidi","Folding Shidi","Double Side Shidi / A-Shidi","Lamb Shidi 10 Foot","Lamb Shidi 15 Foot","Lamb Shidi 20 Foot","Chhoti Shidi 4 Foot","Chhoti Shidi 5 Foot","Mistri Shidi","Ghamela","Tasla","Phavda","Gharachi Shidi / Jina","Payrya / Steps","Lift","Ramp"];
 let sel={};let discount=0;let basePrice=0;
 function render(f=""){let h="";items.filter(i=>i.toLowerCase().includes(f.toLowerCase())).forEach(i=>{h+=`<div class="item"><span>${i} - <b>${sel[i]||0}</b></span><span><button onclick="change('${i}',-1)">-</button> <button onclick="change('${i}',1)">+</button></span></div>`});document.getElementById('list').innerHTML=h;}
 function calc(){let total=Object.values(sel).reduce((a,b)=>a+b,0);let ff=parseInt(document.getElementById('fromFloor').value)||0;let tf=parseInt(document.getElementById('toFloor').value)||0;let fl=parseInt(document.getElementById('fromLift').value)||0;let tl=parseInt(document.getElementById('toLift').value)||0;let floorCost=0;if(fl==1)floorCost+=ff*200;if(tl==1)floorCost+=tf*200;basePrice=1500+(total*150)+floorCost;let final=Math.max(500,basePrice-discount);document.getElementById('price').innerText="Rs. "+final+" - Rs. "+(final+1500);if(discount>0){document.getElementById('oldPrice').innerText="Juna Rate: Rs. "+basePrice;}else{document.getElementById('oldPrice').innerText="";}}
-function giveDiscount(amt){discount=amt;calc();document.getElementById('discountMsg').innerText="✅ "+amt+" Rs. Discount lagla! Aata haach rate tumcha!";alert(amt+" Rs. Discount milala! 🎉 Aata Book kara!");}
-function applyCoupon(){let c=document.getElementById('coupon').value.trim().toUpperCase();if(c=="SHIFT500"){giveDiscount(500);}else if(c=="SHIFT1000"){giveDiscount(1000);}else{alert("Ha Coupon chukicha ahe! SHIFT500 try kara");}}
+function giveDiscount(amt){discount=amt;calc();document.getElementById('discountMsg').innerText="✅ "+amt+" Rs. Discount lagla!";alert(amt+" Rs. Discount milala! 🎉");}
+function applyCoupon(){let c=document.getElementById('coupon').value.trim().toUpperCase();if(c=="SHIFT500"){giveDiscount(500);}else if(c=="SHIFT1000"){giveDiscount(1000);}else{alert("Coupon chukicha! SHIFT500 try kara");}}
 function change(n,d){sel[n]=Math.max(0,(sel[n]||0)+d);render(document.getElementById('search').value);let s=Object.entries(sel).filter(([k,v])=>v>0).map(([k,v])=>k+" x"+v).join(", ");document.getElementById('selected').innerText=s||"काही नाही";calc();}
 function addCustom(){let v=document.getElementById('custom').value.trim();if(!v)return;if(!items.includes(v))items.push(v);sel[v]=1;document.getElementById('custom').value="";render("");change(v,0);}
-function bookNow(){let name=document.getElementById('custName').value||"Customer";let price=document.getElementById('price').innerText;let msg="Namaste ShiftGo! Mala shifting karaychay. Saman: "+document.getElementById('selected').innerText+". Andaje Kharch: "+price+" (Discount sahit). Mala haach rate pahije!";window.open("https://wa.me/918378954704?text="+encodeURIComponent(msg),"_blank");}
+function bookNow(){let price=document.getElementById('price').innerText;let msg="Namaste ShiftGo! Mala shifting karaychay. Saman: "+document.getElementById('selected').innerText+". Kharch: "+price;window.open("https://wa.me/918378954704?text="+encodeURIComponent(msg),"_blank");}
 render();calc();
 </script>
 </body>
