@@ -18,10 +18,9 @@ label{font-weight:bold;font-size:14px}
 .otpbox{background:#e3f2fd;border:2px solid #2196F3;padding:15px;border-radius:10px;margin-top:10px}
 .vendorbox{background:#e8f5e9;border:2px solid green;padding:15px;border-radius:15px;margin:15px;text-align:center;display:none}
 .jobbox{background:#fff3cd;border:2px solid #ff9800;padding:15px;border-radius:15px;margin:15px;text-align:center;display:none}
-.catBtn{flex:1;padding:10px;border:1px solid #0d3b2e;background:white;border-radius:20px;font-weight:bold;font-size:13px}
-.catBtn.active{background:#0d3b2e;color:white}
 .float-care{position:fixed;right:15px;bottom:90px;z-index:999;background:#0d3b2e;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:26px}
 .float-wa{position:fixed;right:15px;bottom:20px;z-index:999;background:#25D366;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:26px}
+.float-label{position:fixed;right:80px;bottom:100px;background:white;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold}
 .popup{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
 .popup>div{background:white;padding:20px;border-radius:15px;text-align:center;max-width:350px;width:100%}
 .adminbox{background:#ffe0e0;border:2px solid red;padding:15px;border-radius:10px;margin:15px}
@@ -32,6 +31,7 @@ label{font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
+<!-- LOGIN - ADHI HECH DISNAR -->
 <div id="loginScreen"><div class="loginCard">
 <h1 style="margin:0;color:#0d3b2e">ShiftGo 🚚</h1><p>घर बदलणे आता सोपे झाले!</p>
 <div style="display:flex;gap:8px;margin:15px 0">
@@ -41,7 +41,7 @@ label{font-weight:bold;font-size:14px}
 </div>
 <div id="phoneLogin"><input id="loginPhone" placeholder="Mobile Number - 10 anki" maxlength="10"></div>
 <div id="emailLogin" style="display:none"><input id="loginEmail" placeholder="Email ID"><input id="loginPass" type="password" placeholder="Password"></div>
-<div id="vendorLogin" style="display:none"><input id="vendorPhone" placeholder="Vendor Mobile Number"><input id="vendorPass" type="password" placeholder="Vendor Password"></div>
+<div id="vendorLogin" style="display:none"><input id="vendorPhone" placeholder="Vendor Mobile Number"><input id="vendorPass" type="password" placeholder="Vendor Password"><p style="font-size:12px">Vendor ahes ka? Ithe Login kar - Job Accept kar!</p></div>
 <button class="btn" style="background:#2196F3" onclick="sendLoginOTP()">📩 OTP Pathva</button>
 <div id="loginOtpArea" style="display:none;margin-top:10px"><input id="loginOtp" placeholder="4 anki OTP taka" maxlength="4"><button class="btn" style="background:green" onclick="verifyLogin()">✅ Login Kara</button><p style="font-size:12px">OTP <span id="loginTimer">02:00</span> madhe taka</p></div>
 <p id="loginMsg" style="font-weight:bold"></p>
@@ -54,25 +54,31 @@ label{font-weight:bold;font-size:14px}
 <h2>👑 Owner Panel</h2>
 <input id="newVendorName" placeholder="Navin Vendor Nav"><input id="newVendorPhone" placeholder="Vendor Number"><input id="newVendorVehicle" placeholder="Gadi - ex: Tata Ace">
 <button class="btn" style="background:green" onclick="addVendor()">+ Vendor Add Kara</button><div id="vendorList"></div>
-<h3>Leads:</h3><div id="leadsList"></div>
+<h3>Leads - Price baghun gelele:</h3><div id="leadsList"></div>
 <button class="btn" style="background:red" onclick="clearLeads()">Leads Clear Kara</button>
 </div>
 
+<!-- VENDOR ACCEPT ZALYAVAR -->
 <div class="vendorbox" id="vendorBox">
-<h2 style="margin:0;color:green">✅ Job Accept Zali!</h2><p>Tumcha Vendor sapadla!</p><div style="font-size:60px" id="vendorEmoji">👨‍🦰</div>
+<h2 style="margin:0;color:green">✅ Job Accept Zali!</h2>
+<p>Tumcha Vendor sapadla!</p><div style="font-size:60px" id="vendorEmoji">👨‍🦰</div>
 <h3 id="vendorName">Vendor</h3><p id="vendorRating"></p><p id="vendorVehicle"></p>
 <p style="background:#fff;padding:10px;border-radius:10px"><b>📞 Vendor Number:</b><br><span style="font-size:22px;font-weight:bold;color:green" id="vendorPhoneShow"></span></p>
 <button class="btn" style="background:green" id="vendorCallBtn">📞 Vendor la Call Kara</button>
 <button class="btn" style="background:#25D366;margin-top:8px" id="vendorWaBtn">💬 Vendor la WhatsApp Kara</button>
 </div>
 
+<!-- JOB START OTP -->
 <div class="jobbox" id="jobStartBox">
-<h2>🚚 Vendor Pohochla!</h2><p>Vendor la <b>Job Start OTP</b> sanga - magach Job chalu honar!</p>
+<h2>🚚 Vendor Pohochla!</h2>
+<p>Vendor la <b>Job Start OTP</b> sanga - magach Job chalu honar!</p>
 <p style="font-size:28px;font-weight:bold;background:#fff;padding:10px;border-radius:10px">Job Start OTP: <span id="jobStartOtpShow"></span></p>
+<p style="font-size:12px">Ha OTP fakt Vendor la sanga!</p>
 <button class="btn" style="background:green" onclick="startJob()">✅ Job Start Kara</button>
 <p id="jobStartedMsg" style="font-weight:bold;color:green"></p>
 </div>
 
+<!-- VENDOR LA DISNAR -->
 <div class="box" id="vendorTripBox" style="display:none;background:#fff3cd">
 <h2>🚚 Vendor - Navin Job Aali!</h2><p id="vendorTripInfo"></p>
 <button class="btn" style="background:green" onclick="vendorAccept()">✅ Job Accept Kara - Maza Number Customer la Jail</button>
@@ -81,20 +87,13 @@ label{font-weight:bold;font-size:14px}
 
 <div class="box">
 <h2>📦 सामान निवडा - Kimat Disnar Nahi!</h2>
-<!-- CATEGORY TABS -->
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
-<button class="catBtn active" id="catBedroom" onclick="setCat('Bedroom')">🛏️ Bedroom</button>
-<button class="catBtn" id="catKitchen" onclick="setCat('Kitchen')">🍳 Kitchen</button>
-<button class="catBtn" id="catHall" onclick="setCat('Hall')">🛋️ Hall</button>
-<button class="catBtn" id="catItar" onclick="setCat('Itar')">📦 Itar</button>
-</div>
 <input id="search" placeholder="🔍 शोधा..." onkeyup="render(this.value)">
 <div id="list"></div>
 <input id="custom" placeholder="इतर सामान लिहा...">
 <button class="btn" style="background:#ff9800" onclick="addCustom()">+ Add करा</button>
 <p><b>निवडलेले:</b> <span id="selected">काही नाही</span></p>
 <div class="price">💰 अंदाजे खर्च: <span id="price">Rs. 0</span></div>
-<p style="text-align:center;font-size:12px;color:#888">Pratek vastuchi kimat nahi - fakt Total!</p>
+<p style="text-align:center;font-size:12px;color:#888">Pratek vastuchi kimat nahi - fakt Total! Final rate Call var!</p>
 </div>
 
 <div class="box">
@@ -122,27 +121,20 @@ label{font-weight:bold;font-size:14px}
 </div>
 
 <div class="popup" id="exitPopup"><div><h2>✋ Thamba Sir!</h2><p>Dusrikade jau naka! Tumcha shifting amhich karnar!</p><button class="btn" style="background:#0d3b2e" onclick="window.location.href='tel:+918378954704'">📞 Call Kara - Budget Sanga</button><button class="btn" style="background:#888;margin-top:8px" onclick="closePopup()">Nako</button></div></div>
+<div class="float-label">Customer Care</div>
 <button class="float-care" onclick="window.location.href='tel:+918378954704'">📞</button>
 <button class="float-wa" onclick="bookNow()">💬</button>
 </div>
 <script>
 let vendors=JSON.parse(localStorage.getItem('shiftgo_vendors')||"[]");
 if(vendors.length==0){vendors=[{name:"Surya Jadhav",phone:"8378954704",vehicle:"Tata Ace - MH 12 XX 1234",rating:"⭐ 4.9 | 500+ Jobs",emoji:"👨‍🦰"},{name:"Rahul Patil",phone:"9876543210",vehicle:"Tata Ace - MH 14 YY 5678",rating:"⭐ 4.8 | 300+ Jobs",emoji:"👨"},{name:"Amit Shinde",phone:"9765432109",vehicle:"Pickup - MH 12 ZZ 9999",rating:"⭐ 4.7 | 200+ Jobs",emoji:"🧑"}];localStorage.setItem('shiftgo_vendors',JSON.stringify(vendors));}
-// CATEGORY WISE SAMAN
-let cats={
-Bedroom:["Bed Single","Bed Double","Bed King Size","Mattress Single","Mattress Double","Ushi / Pillow","Blanket / Rajai","Bedsheet / Chadar","Bedside Lamp","Almari Wooden","Almari Steel","Almari 2 Door","Almari 3 Door","Dressing Table","Mirror / Arsa","Side Table","Wardrobe","Shoe Rack","Safe / Tijori","Study Table","Book Shelf","Bean Bag","Jhula / Swing","Curtain / Parda","Fan Ceiling","Fan Table","Wall Clock"],
-Kitchen:["Fridge Single Door","Fridge Double Door","Fridge Mini","Gas Stove 2 Burner","Gas Stove 4 Burner","Gas Cylinder / Slender","Gas Cylinder Chhota","Gas Lighter","Mixer / Grinder","Bhande Set","Dabba Set","Pressure Cooker","Kadhai","Tawa","Dining Table 4 Seater","Dining Table 6 Seater","Khurchi Plastic","Khurchi Wooden","Water Filter / RO","Water Drum 200L","Water Drum 500L","Cooler","Microwave / Oven","Chimney","Dishwasher","Toaster","Dustbin / Kachra Dabba","Washing Machine Front","Washing Machine Top"],
-Hall:["Sofa 3 Seater","Sofa 2 Seater","Sofa Single","Sofa Cum Bed","Centre Table","TV 32 inch","TV 43 inch","TV 55 inch","TV 65 inch","TV Stand","Pooja Mandir Chhota","Pooja Mandir Motha","Showpiece","Carpet / Satranji","AC Split","AC Window","Inverter + Battery","Inverter Battery","UPS","Stabilizer","Iron / Istri","Vacuum Cleaner","Geyser","Photo Frame","Torch","Extension Board","Water Tank / Sintex Tanki"],
-Itar:["Suitcase Chhoti","Suitcase Medium","Suitcase Mothi","Peti / Trunk Loha","Peti / Trunk Plastic","Kapdach Bag","School Bag","Travel Bag","Gunny Bags / Pote","Caret / Crate Plastic","Caret / Crate Wooden","Kokri / Tokri","Basket Kapde","Pani Bottle 20L Jar","Books / Pustake","Cycle Chhoti","Cycle Mothi","Bike","Scooter","Helmet","Computer","Laptop","Printer","Office Table","Office Chair","Baby Bed / Palna","Aquarium","Flower Pots / Kundi","Boxes / Carton","Drum Plastic","Broom / Zhadu","Ladder / Shidi","Sewing Machine","Harmonium","Tabla","Guitar","Tarpaulin / Tadpatri","Pet Cage","Dog House"]
-};
-let items=[...cats.Bedroom,...cats.Kitchen,...cats.Hall,...cats.Itar];
-let sel={};let currentOTP="";let otpVerified=false;let timerInt;let priceViewed=0;let popupShown=false;let loginOTP="";let loginTab="phone";let loginTimerInt;let jobStartOTP="";let curCat="Bedroom";
-function setCat(c){curCat=c;['Bedroom','Kitchen','Hall','Itar'].forEach(x=>{document.getElementById('cat'+x).className=x==c?'catBtn active':'catBtn';});render(document.getElementById('search').value);}
+let items=["Bed Single","Bed Double","Bed King Size","Mattress Single","Mattress Double","Ushi / Pillow","Blanket / Rajai","Bedsheet / Chadar","Bedside Lamp","Bean Bag","Jhula / Swing","Almari Wooden","Almari Steel","Almari 2 Door","Almari 3 Door","Dressing Table","Mirror / Arsa","Side Table","Study Table","Book Shelf","Wardrobe","Shoe Rack","Safe / Tijori","Sofa 3 Seater","Sofa 2 Seater","Sofa Single","Sofa Cum Bed","Centre Table","TV 32 inch","TV 43 inch","TV 55 inch","TV 65 inch","TV Stand","Pooja Mandir Chhota","Pooja Mandir Motha","Showpiece","Curtain / Parda","Carpet / Satranji","Fan Ceiling","Fan Table","Wall Clock","Photo Frame","Torch","Extension Board","Fridge Single Door","Fridge Double Door","Fridge Mini","Gas Stove 2 Burner","Gas Stove 4 Burner","Gas Cylinder / Slender","Gas Cylinder Chhota","Gas Lighter","Mixer / Grinder","Bhande Set","Dabba Set","Pressure Cooker","Kadhai","Tawa","Dining Table 4 Seater","Dining Table 6 Seater","Khurchi Plastic","Khurchi Wooden","Water Filter / RO","Water Drum 200L","Water Drum 500L","Water Tank / Sintex Tanki","Cooler","Microwave / Oven","Chimney","Dishwasher","Toaster","Dustbin / Kachra Dabba","Washing Machine Front","Washing Machine Top","AC Split","AC Window","Inverter + Battery","Inverter Battery","UPS","Stabilizer","Iron / Istri","Vacuum Cleaner","Geyser","Bathroom Stool","Bucket / Badli","Mug","Pipe","Motor","Suitcase Chhoti","Suitcase Medium","Suitcase Mothi","Peti / Trunk Loha","Peti / Trunk Plastic","Kapdach Bag","School Bag","Travel Bag","Gunny Bags / Pote","Caret / Crate Plastic","Caret / Crate Wooden","Kokri / Tokri","Basket Kapde","Pani Bottle 20L Jar","Pani Bottle 1L","Water Can","Books / Pustake","Cycle Chhoti","Cycle Mothi","Bike","Scooter","Helmet","Computer","Laptop","Printer","Office Table","Office Chair","Baby Bed / Palna","Aquarium","Flower Pots / Kundi","Boxes / Carton","Drum Plastic","Broom / Zhadu","Ladder / Shidi","Sewing Machine","Harmonium","Tabla","Guitar","Tarpaulin / Tadpatri","Jhade / Rope","Pet Cage","Dog House"];
+let sel={};let currentOTP="";let otpVerified=false;let timerInt;let priceViewed=0;let popupShown=false;let loginOTP="";let loginTab="phone";let loginTimerInt;let jobStartOTP="";
 function switchTab(t){loginTab=t;['phone','email','vendor'].forEach(x=>{document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).className=x==t?'tabBtn active':'tabBtn';});document.getElementById('phoneLogin').style.display=t=='phone'?'block':'none';document.getElementById('emailLogin').style.display=t=='email'?'block':'none';document.getElementById('vendorLogin').style.display=t=='vendor'?'block':'none';}
 function sendLoginOTP(){if(loginTab=='phone'&&document.getElementById('loginPhone').value.trim().length!=10){alert("10 anki Number taka!");return;}if(loginTab=='email'&&!document.getElementById('loginEmail').value.includes('@')){alert("Barobar Email taka!");return;}if(loginTab=='vendor'&&document.getElementById('vendorPhone').value.trim().length<10){alert("Vendor Number taka!");return;}loginOTP=Math.floor(1000+Math.random()*9000).toString();document.getElementById('loginOtpArea').style.display='block';document.getElementById('loginMsg').innerText="OTP pathavla!";let sec=120;clearInterval(loginTimerInt);loginTimerInt=setInterval(()=>{sec--;let m=Math.floor(sec/60);let s=sec%60;document.getElementById('loginTimer').innerText="0"+m+":"+(s<10?"0"+s:s);if(sec<=0){clearInterval(loginTimerInt);loginOTP="";}},1000);alert("Login OTP: "+loginOTP);}
 function verifyLogin(){let e=document.getElementById('loginOtp').value.trim();if(e==loginOTP&&loginOTP!=""){clearInterval(loginTimerInt);let user=loginTab=='phone'?document.getElementById('loginPhone').value:loginTab=='email'?document.getElementById('loginEmail').value:document.getElementById('vendorPhone').value;localStorage.setItem('shiftgo_user',user);localStorage.setItem('shiftgo_role',loginTab);document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('userShow').innerText="Hi, "+user+(loginTab=='vendor'?" (Vendor)":"");if(loginTab=='vendor'){document.getElementById('vendorTripBox').style.display='block';document.getElementById('vendorTripInfo').innerText="Vendor Login zala! Job aali ki ithe disel - Accept kar!";}document.getElementById('custPhone').value=loginTab=='phone'?user:"";alert("Login Zala! 🎉");}else{alert("OTP Chukicha!");}}
 function logout(){localStorage.removeItem('shiftgo_user');localStorage.removeItem('shiftgo_role');location.reload();}
-function render(f=""){let list=cats[curCat].filter(i=>i.toLowerCase().includes(f.toLowerCase()));let h="";list.forEach(i=>{h+=`<div class="item"><span>${i} - <b>${sel[i]||0}</b></span><span><button onclick="change('${i}',-1)">-</button> <button onclick="change('${i}',1)">+</button></span></div>`});document.getElementById('list').innerHTML=h||"Ya category madhe nahi - Itar madhe bagha";}
+function render(f=""){let h="";items.filter(i=>i.toLowerCase().includes(f.toLowerCase())).forEach(i=>{h+=`<div class="item"><span>${i} - <b>${sel[i]||0}</b></span><span><button onclick="change('${i}',-1)">-</button> <button onclick="change('${i}',1)">+</button></span></div>`});document.getElementById('list').innerHTML=h;}
 function calc(){let total=Object.values(sel).reduce((a,b)=>a+b,0);let ff=parseInt(document.getElementById('fromFloor').value)||0;let tf=parseInt(document.getElementById('toFloor').value)||0;let fl=parseInt(document.getElementById('fromLift').value)||0;let tl=parseInt(document.getElementById('toLift').value)||0;let floorCost=0;if(fl==1)floorCost+=ff*200;if(tl==1)floorCost+=tf*200;let est=1500+(total*150)+floorCost;document.getElementById('price').innerText="Rs. "+est+" - Rs. "+(est+1500);priceViewed=est;saveLead();}
 function saveLead(){let phone=document.getElementById('custPhone').value||localStorage.getItem('shiftgo_user')||"Number nahi";let name=document.getElementById('custName').value||"Nav nahi";let saman=document.getElementById('selected').innerText;if(saman=="काही नाही")return;let leads=JSON.parse(localStorage.getItem('shiftgo_leads')||"[]");let entry=name+" | "+phone+" | "+saman+" | Rs."+priceViewed+" | "+new Date().toLocaleString();let last=leads[leads.length-1];if(!last||!last.includes(saman)){leads.push(entry);localStorage.setItem('shiftgo_leads',JSON.stringify(leads));}}
 function addVendor(){let n=document.getElementById('newVendorName').value.trim();let p=document.getElementById('newVendorPhone').value.trim();let v=document.getElementById('newVendorVehicle').value.trim()||"Tata Ace";if(!n||!p){alert("Nav + Number taka!");return;}vendors.push({name:n,phone:p,vehicle:v,rating:"⭐ 4.5 | Navin Vendor",emoji:"👨"});localStorage.setItem('shiftgo_vendors',JSON.stringify(vendors));alert(n+" Vendor Add zala! ✅");showOwner();}
@@ -152,14 +144,14 @@ function sendOTP(){let ph=document.getElementById('custPhone').value.trim();if(p
 function startTimer(){let sec=120;clearInterval(timerInt);timerInt=setInterval(()=>{sec--;let m=Math.floor(sec/60);let s=sec%60;document.getElementById('timer').innerText="0"+m+":"+(s<10?"0"+s:s);if(sec<=0){clearInterval(timerInt);currentOTP="";document.getElementById('otpMsg').innerText="❌ OTP Expire zala!";}},1000);}
 function verifyOTP(){let e=document.getElementById('otpInput').value.trim();if(e==currentOTP&&currentOTP!=""){otpVerified=true;clearInterval(timerInt);document.getElementById('otpMsg').innerText="✅ OTP Verify zala!";document.getElementById('tripOtp').style.display="block";let btn=document.getElementById('bookBtn');btn.disabled=false;btn.innerText="📱 Book Kara - Vendor la Job Jail";}else{alert("OTP Chukicha!");}}
 function change(n,d){sel[n]=Math.max(0,(sel[n]||0)+d);render(document.getElementById('search').value);let s=Object.entries(sel).filter(([k,v])=>v>0).map(([k,v])=>k+" x"+v).join(", ");document.getElementById('selected').innerText=s||"काही नाही";calc();}
-function addCustom(){let v=document.getElementById('custom').value.trim();if(!v)return;if(!items.includes(v)){items.push(v);cats.Itar.push(v);}sel[v]=1;document.getElementById('custom').value="";setCat('Itar');change(v,0);}
+function addCustom(){let v=document.getElementById('custom').value.trim();if(!v)return;if(!items.includes(v))items.push(v);sel[v]=1;document.getElementById('custom').value="";render("");change(v,0);}
 function callForBudget(){saveLead();alert("Call kara! Amhi tumchya budget madhe karun deu!");window.location.href='tel:+918378954704';}
 function closePopup(){document.getElementById('exitPopup').style.display='none';}
 function showVendor(v){document.getElementById('vendorEmoji').innerText=v.emoji;document.getElementById('vendorName').innerText=v.name+" - Vendor";document.getElementById('vendorRating').innerText=v.rating;document.getElementById('vendorVehicle').innerText="🚚 "+v.vehicle;document.getElementById('vendorPhoneShow').innerText=v.phone;document.getElementById('vendorCallBtn').onclick=()=>window.location.href='tel:+91'+v.phone;document.getElementById('vendorWaBtn').onclick=()=>window.open('https://wa.me/91'+v.phone+'?text=Namaste! Mazi Job Accept keli','_blank');document.getElementById('vendorBox').style.display='block';document.getElementById('vendorStatus').innerText="✅ "+v.name+" ne Job Accept keli!";document.getElementById('vendorBox').scrollIntoView();alert(v.name+" ne Job Accept keli! Number: "+v.phone);jobStartOTP=Math.floor(1000+Math.random()*9000).toString();setTimeout(()=>{document.getElementById('jobStartBox').style.display='block';document.getElementById('jobStartOtpShow').innerText=jobStartOTP;document.getElementById('jobStartBox').scrollIntoView();},3000);}
-function startJob(){document.getElementById('jobStartedMsg').innerText="✅ JOB START ZALI! 🚚💨";alert("JOB START ZALI! OTP Verify zala!");}
+function startJob(){document.getElementById('jobStartedMsg').innerText="✅ JOB START ZALI! 🚚💨 Vendor ne Job chalu keli!";alert("JOB START ZALI! OTP Verify zala!");}
 function vendorAccept(){let user=localStorage.getItem('shiftgo_user')||"Vendor";let v=vendors.find(x=>x.phone==user)||vendors[0];showVendor(v);alert("Tu Job Accept keli! Tujha Number Customer la gela! ✅");}
 function vendorReject(){alert("Job dusrya Vendor la dili!");showVendor(vendors[Math.floor(Math.random()*vendors.length)]);}
-function bookNow(){if(!otpVerified){alert("Adhi Booking OTP Verify kara!");return;}let price=document.getElementById('price').innerText;let msg="Namaste ShiftGo! Job Booking Confirm! Saman: "+document.getElementById('selected').innerText+". Kharch: "+price+". Booking OTP: "+currentOTP;window.open("https://wa.me/918378954704?text="+encodeURIComponent(msg),"_blank");document.getElementById('vendorStatus').innerText="⏳ Saglya Vendor na Job pathavli...";setTimeout(()=>{showVendor(vendors[Math.floor(Math.random()*vendors.length)]);},5000);}
+function bookNow(){if(!otpVerified){alert("Adhi Booking OTP Verify kara!");return;}let price=document.getElementById('price').innerText;let msg="Namaste ShiftGo! Job Booking Confirm! Saman: "+document.getElementById('selected').innerText+". Kharch: "+price+". Booking OTP: "+currentOTP;window.open("https://wa.me/918378954704?text="+encodeURIComponent(msg),"_blank");document.getElementById('vendorStatus').innerText="⏳ Saglya Vendor na Job pathavli... kon Accept karto baghtoy...";setTimeout(()=>{showVendor(vendors[Math.floor(Math.random()*vendors.length)]);},5000);}
 let savedUser=localStorage.getItem('shiftgo_user');if(savedUser){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';let role=localStorage.getItem('shiftgo_role')||"phone";document.getElementById('userShow').innerText="Hi, "+savedUser+(role=='vendor'?" (Vendor)":"");if(role=='vendor'){document.getElementById('vendorTripBox').style.display='block';}document.getElementById('custPhone').value=savedUser.length==10?savedUser:"";}
 render();calc();showOwner();
 </script>
