@@ -1,424 +1,51 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShiftGo - तुमच्या दारी</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: #f2f2f2;
-      color: #222;
-    }
-
-    .header {
-      background: #0B2C4A;
-      color: #fff;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .header b {
-      color: #FF7A00;
-      font-size: 24px;
-    }
-
-    .header p {
-      margin: 6px 0 0;
-      font-size: 14px;
-    }
-
-    .card {
-      background: #fff;
-      margin: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      box-shadow: 0 2px 8px #0001;
-    }
-
-    h3 {
-      margin: 8px 0;
-      color: #0B2C4A;
-    }
-
-    label {
-      display: block;
-      margin: 8px 0 4px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 15px;
-    }
-
-    input:focus,
-    select:focus {
-      outline: 2px solid #FF7A00;
-      outline-offset: 1px;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .row > * {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .item:last-child {
-      border-bottom: 0;
-    }
-
-    .item-info small {
-      display: block;
-      margin-top: 4px;
-      color: #666;
-    }
-
-    .quantity {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .quantity button {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid #FF7A00;
-      background: #fff;
-      color: #FF7A00;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .quantity button:hover {
-      background: #FFF3E6;
-    }
-
-    .quantity-value {
-      min-width: 18px;
-      text-align: center;
-      font-weight: bold;
-    }
-
-    .slot-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 8px;
-    }
-
-    .slot {
-      padding: 8px 10px;
-      margin: 0;
-      border: 1px solid #ddd;
-      border-radius: 20px;
-      background: #fff;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .slot.active {
-      background: #FF7A00;
-      border-color: #FF7A00;
-      color: #fff;
-    }
-
-    .price {
-      background: #FFF3E6;
-      border: 2px dashed #FF7A00;
-      padding: 12px;
-      text-align: center;
-      border-radius: 12px;
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    .price small {
-      display: block;
-      margin-top: 5px;
-      font-size: 12px;
-      font-weight: normal;
-    }
-
-    .btn {
-      display: block;
-      background: #FF7A00;
-      color: #fff;
-      border: 0;
-      width: 100%;
-      padding: 13px;
-      margin-top: 12px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: #e86d00;
-    }
-
-    .note {
-      color: #666;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    #confirmation {
-      display: none;
-      color: #14532d;
-      background: #ecfdf3;
-      border: 1px solid #bbf7d0;
-      padding: 12px;
-      border-radius: 10px;
-      line-height: 1.6;
-    }
-
-    @media (min-width: 700px) {
-      main {
-        max-width: 680px;
-        margin: 18px auto;
-      }
-
-      .card {
-        margin: 14px 0;
-        padding: 18px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShiftGo - Pune House Shifting</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;margin:0;padding:0}
+header{background:#0d3b2e;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:32px} header p{margin:5px}
+.box{background:white;margin:15px;padding:20px;border-radius:15px;box-shadow:0 2px 10px #ddd}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+.btn{background:#25D366;color:white;border:none;padding:15px;width:100%;font-size:18px;font-weight:bold;border-radius:10px;cursor:pointer}
+.btn2{background:#0d3b2e;color:white;border:none;padding:12px;width:100%;font-size:16px;border-radius:10px;margin-top:10px;cursor:pointer}
+h2{color:#0d3b2e}
+</style>
 </head>
 <body>
-  <header class="header">
-    <b>ShiftGo</b>
-    <p>तुमच्या स्थलांतरासाठी विश्वासू मदत</p>
-  </header>
+<header><h1>ShiftGo 🚚</h1><p>घर बदलणे आता सोपे झाले! | Pune House Shifting</p><p>📞 8378954704</p></header>
 
-  <main>
-    <form id="booking-form">
-      <section class="card">
-        <h3>स्थलांतराची माहिती</h3>
+<div class="box">
+<h2>📦 मोफत कोट मिळवा</h2>
+<input id="name" placeholder="तुमचे नाव">
+<input id="phone" placeholder="मोबाईल नंबर">
+<input id="from" placeholder="कुठून? (उदा. Wakad)">
+<input id="to" placeholder="कुठे? (उदा. Hinjewadi)">
+<select id="type"><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>Office</option></select>
+<input id="date" type="date">
+<button class="btn" onclick="sendWA()">WhatsApp वर बुकिंग करा 💬</button>
+<button class="btn2" onclick="window.location.href='tel:8378954704'">📞 कॉल करा</button>
+</div>
 
-        <label for="pickup">सामान उचलण्याचा पत्ता</label>
-        <input id="pickup" name="pickup" type="text" placeholder="उदा. घर क्रमांक, परिसर" required>
+<div class="box">
+<h2>का ShiftGo?</h2>
+<p>✅ अनुभवी टीम<br>✅ सुरक्षित पॅकिंग<br>✅ वेळेवर सेवा<br>✅ योग्य किंमत</p>
+</div>
 
-        <label for="destination">पोहोचवण्याचा पत्ता</label>
-        <input id="destination" name="destination" type="text" placeholder="उदा. घर क्रमांक, परिसर" required>
-
-        <div class="row">
-          <div>
-            <label for="move-date">तारीख</label>
-            <input id="move-date" name="date" type="date" required>
-          </div>
-          <div>
-            <label for="home-type">घराचा प्रकार</label>
-            <select id="home-type" name="homeType" required>
-              <option value="">निवडा</option>
-              <option>एक खोली</option>
-              <option>१ BHK</option>
-              <option>२ BHK</option>
-              <option>३ BHK किंवा मोठे</option>
-            </select>
-          </div>
-        </div>
-
-        <label>वेळ निवडा</label>
-        <div class="slot-list" role="group" aria-label="उपलब्ध वेळ">
-          <button class="slot" type="button" aria-pressed="false">सकाळी ९–१२</button>
-          <button class="slot" type="button" aria-pressed="false">दुपारी १२–३</button>
-          <button class="slot" type="button" aria-pressed="false">दुपारी ३–६</button>
-        </div>
-        <input id="selected-slot" name="slot" type="hidden" required>
-      </section>
-
-      <section class="card">
-        <h3>हलवायचे सामान</h3>
-        <p class="note">सामानाची संख्या निवडा. खालील दर अंदाजे आहेत.</p>
-
-        <div class="item" data-name="सामानाचा बॉक्स" data-price="50">
-          <div class="item-info">सामानाचा बॉक्स<small>₹५० प्रति बॉक्स</small></div>
-          <div class="quantity">
-            <button type="button" class="minus" aria-label="बॉक्सची संख्या कमी करा">−</button>
-            <span class="quantity-value">0</span>
-            <button type="button" class="plus" aria-label="बॉक्सची संख्या वाढवा">+</button>
-          </div>
-        </div>
-
-        <div class="item" data-name="खुर्ची" data-price="100">
-          <div class="item-info">खुर्ची<small>₹१०० प्रति खुर्ची</small></div>
-          <div class="quantity">
-            <button type="button" class="minus" aria-label="खुर्च्यांची संख्या कमी करा">−</button>
-            <span class="quantity-value">0</span>
-            <button type="button" class="plus" aria-label="खुर्च्यांची संख्या वाढवा">+</button>
-          </div>
-        </div>
-
-        <div class="item" data-name="टेबल" data-price="250">
-          <div class="item-info">टेबल<small>₹२५० प्रति टेबल</small></div>
-          <div class="quantity">
-            <button type="button" class="minus" aria-label="टेबलची संख्या कमी करा">−</button>
-            <span class="quantity-value">0</span>
-            <button type="button" class="plus" aria-label="टेबलची संख्या वाढवा">+</button>
-          </div>
-        </div>
-
-        <div class="item" data-name="फ्रिज" data-price="400">
-          <div class="item-info">फ्रिज<small>₹४०० प्रति फ्रिज</small></div>
-          <div class="quantity">
-            <button type="button" class="minus" aria-label="फ्रिजची संख्या कमी करा">−</button>
-            <span class="quantity-value">0</span>
-            <button type="button" class="plus" aria-label="फ्रिजची संख्या वाढवा">+</button>
-          </div>
-        </div>
-
-        <div class="item" data-name="वॉशिंग मशीन" data-price="350">
-          <div class="item-info">वॉशिंग मशीन<small>₹३५० प्रति मशीन</small></div>
-          <div class="quantity">
-            <button type="button" class="minus" aria-label="वॉशिंग मशीनची संख्या कमी करा">−</button>
-            <span class="quantity-value">0</span>
-            <button type="button" class="plus" aria-label="वॉशिंग मशीनची संख्या वाढवा">+</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h3>तुमची माहिती</h3>
-
-        <label for="customer-name">पूर्ण नाव</label>
-        <input id="customer-name" name="name" type="text" autocomplete="name" required>
-
-        <label for="phone">मोबाईल नंबर</label>
-        <input id="phone" name="phone" type="tel" inputmode="numeric"
-               autocomplete="tel" pattern="[6-9][0-9]{9}"
-               placeholder="१० अंकी मोबाईल नंबर" required>
-      </section>
-
-      <section class="card">
-        <div class="price">
-          अंदाजे किंमत: <span id="total">₹०</span>
-          <small>अंतिम किंमत सामानाची पडताळणी व अंतरानुसार ठरेल.</small>
-        </div>
-        <button class="btn" type="submit">बुकिंगची विनंती करा</button>
-      </section>
-    </form>
-
-    <section class="card" id="confirmation" role="status" aria-live="polite"></section>
-  </main>
-
-  <script>
-    const form = document.getElementById("booking-form");
-    const totalDisplay = document.getElementById("total");
-    const slotInput = document.getElementById("selected-slot");
-    const confirmation = document.getElementById("confirmation");
-    const currency = new Intl.NumberFormat("mr-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0
-    });
-
-    function updateTotal() {
-      let total = 0;
-
-      document.querySelectorAll(".item").forEach((item) => {
-        const quantity = Number(item.querySelector(".quantity-value").textContent);
-        total += quantity * Number(item.dataset.price);
-      });
-
-      totalDisplay.textContent = currency.format(total);
-    }
-
-    document.querySelectorAll(".item").forEach((item) => {
-      const value = item.querySelector(".quantity-value");
-
-      item.querySelector(".plus").addEventListener("click", () => {
-        value.textContent = Number(value.textContent) + 1;
-        updateTotal();
-      });
-
-      item.querySelector(".minus").addEventListener("click", () => {
-        value.textContent = Math.max(0, Number(value.textContent) - 1);
-        updateTotal();
-      });
-    });
-
-    document.querySelectorAll(".slot").forEach((button) => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".slot").forEach((slot) => {
-          slot.classList.remove("active");
-          slot.setAttribute("aria-pressed", "false");
-        });
-
-        button.classList.add("active");
-        button.setAttribute("aria-pressed", "true");
-        slotInput.value = button.textContent;
-      });
-    });
-
-    const dateInput = document.getElementById("move-date");
-    const today = new Date();
-    dateInput.min = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, "0"),
-      String(today.getDate()).padStart(2, "0")
-    ].join("-");
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (!form.reportValidity()) return;
-
-      const data = new FormData(form);
-      const selectedItems = [...document.querySelectorAll(".item")]
-        .map((item) => ({
-          name: item.dataset.name,
-          quantity: Number(item.querySelector(".quantity-value").textContent)
-        }))
-        .filter((item) => item.quantity > 0);
-
-      if (selectedItems.length === 0) {
-        alert("कृपया हलवायचे किमान एक सामान निवडा.");
-        return;
-      }
-
-      const itemSummary = selectedItems
-        .map((item) => `${item.name}: ${item.quantity}`)
-        .join(", ");
-
-      confirmation.innerHTML = "";
-      const message = document.createElement("p");
-      message.textContent =
-        `धन्यवाद, ${data.get("name")}! तुमची बुकिंग विनंती नोंदवली आहे. ` +
-        `तारीख: ${data.get("date")}, वेळ: ${data.get("slot")}. ` +
-        `सामान: ${itemSummary}. आम्ही ${data.get("phone")} या नंबरवर संपर्क करू.`;
-      confirmation.appendChild(message);
-      confirmation.style.display = "block";
-      confirmation.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  </script>
+<script>
+function sendWA(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('phone').value;
+let f=document.getElementById('from').value;
+let t=document.getElementById('to').value;
+let ty=document.getElementById('type').value;
+let d=document.getElementById('date').value;
+let msg="Namaskar ShiftGo! Mala Shifting Karaychi Aahe.%0A%0AName: "+n+"%0APhone: "+p+"%0AKuthun: "+f+"%0AKuthe: "+t+"%0AFlat: "+ty+"%0ATarikh: "+d;
+window.open("https://wa.me/918378954704?text="+msg,"_blank");
+}
+</script>
 </body>
 </html>
