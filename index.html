@@ -15,15 +15,27 @@ input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-r
 .item button{background:#0d3b2e;color:white;border:none;padding:6px 12px;border-radius:20px}
 label{font-weight:bold;font-size:14px}
 .price{background:#fff3cd;border:2px solid #ff9800;padding:15px;border-radius:10px;text-align:center;font-size:20px;font-weight:bold;margin-top:10px}
-.offer{background:#e8f5e9;border:2px dashed green;padding:15px;border-radius:10px;text-align:center;margin-top:10px}
 .otpbox{background:#e3f2fd;border:2px solid #2196F3;padding:15px;border-radius:10px;margin-top:10px}
 .float-care{position:fixed;right:15px;bottom:90px;z-index:999;background:#0d3b2e;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:26px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
 .float-wa{position:fixed;right:15px;bottom:20px;z-index:999;background:#25D366;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:26px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
 .float-label{position:fixed;right:80px;bottom:100px;background:white;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.popup>div{background:white;padding:20px;border-radius:15px;text-align:center;max-width:350px;width:100%}
+.adminbox{background:#ffe0e0;border:2px solid red;padding:15px;border-radius:10px;margin:15px}
 </style>
 </head>
 <body>
 <header><h1>ShiftGo 🚚</h1><p>घर बदलणे आता सोपे झाले!</p><p style="font-size:13px">⭐ 4.9 Rating | 500+ Happy Customers | Pune</p></header>
+
+<!-- OWNER LA DISNAR - CUSTOMER LA NAI -->
+<div id="adminPanel" style="display:none" class="adminbox">
+<h2>👑 Owner Panel - Fakt Tula Disnar</h2>
+<p style="font-size:13px">Je customer Price baghun gele - tyanchi list:</p>
+<div id="leadsList">Konich gele nahi ajun</div>
+<button class="btn" style="background:red" onclick="clearLeads()">Leads Clear Kara</button>
+<p style="font-size:12px">Ha panel baghayla link chya shevti <b>?owner=1</b> lava<br>Ex: shiftgo.netlify.app/?owner=1</p>
+</div>
+
 <div class="box">
 <h2>📦 सामान निवडा</h2>
 <input id="search" placeholder="🔍 शोधा..." onkeyup="render(this.value)">
@@ -31,35 +43,25 @@ label{font-weight:bold;font-size:14px}
 <input id="custom" placeholder="इतर सामान लिहा...">
 <button class="btn" style="background:#ff9800" onclick="addCustom()">+ Add करा</button>
 <p><b>निवडलेले:</b> <span id="selected">काही नाही</span></p>
-<div class="price">💰 अंदाजे खर्च: <span id="price">Rs. 0</span><br><span id="oldPrice" style="font-size:14px;color:red;text-decoration:line-through"></span></div>
-<div class="offer">
-<p style="margin:0;font-weight:bold;color:green">😟 Rate jast vatatoy ka?</p>
-<button class="btn" style="background:#e91e63" onclick="giveDiscount(500)">🎁 500 Discount Gya</button>
-<button class="btn" style="background:#9c27b0;margin-top:8px" onclick="giveDiscount(1000)">🔥 1000 Discount Gya</button>
-<input id="coupon" placeholder="Coupon - SHIFT500">
-<button class="btn" style="background:green;margin-top:5px" onclick="applyCoupon()">✅ Coupon Lava</button>
-<p id="discountMsg" style="color:green;font-weight:bold"></p>
-</div>
+<div class="price">💰 अंदाजे खर्च: <span id="price">Rs. 0</span></div>
+<p style="text-align:center;font-size:12px;color:#888">Final rate tumchya budget nusar Call var tharvu!</p>
 </div>
 <div class="box">
 <h2>📍 माहिती</h2>
 <input id="custName" placeholder="नाव">
 <input id="custPhone" placeholder="मोबाईल नंबर - 10 anki" maxlength="10">
-
-<!-- OTP BOX -->
-<div class="otpbox" id="otpSection">
+<div class="otpbox">
 <h3 style="margin:0">🔐 OTP Verification</h3>
 <p style="font-size:13px;margin:5px 0">OTP shivay Trip chalu honar nahi!</p>
-<button class="btn" style="background:#2196F3" id="getOtpBtn" onclick="sendOTP()">📩 OTP Pathva</button>
+<button class="btn" style="background:#2196F3" onclick="sendOTP()">📩 OTP Pathva</button>
 <div id="otpInputArea" style="display:none">
 <input id="otpInput" placeholder="4 anki OTP taka" maxlength="4">
 <button class="btn" style="background:green" onclick="verifyOTP()">✅ OTP Verify Kara</button>
-<p style="font-size:12px;text-align:center">OTP <span id="timer">02:00</span> madhe taka - nantar expire honar!</p>
+<p style="font-size:12px;text-align:center">OTP <span id="timer">02:00</span> madhe taka!</p>
 </div>
 <p id="otpMsg" style="font-weight:bold;text-align:center"></p>
-<p id="tripOtp" style="display:none;text-align:center;background:#fff;padding:10px;border-radius:8px"><b>🚚 Trip OTP: <span id="tripOtpCode"></span></b><br><span style="font-size:12px">Ha OTP Driver la Trip chya veli sanga - tya shivay saman uchalnar nahi!</span></p>
+<p id="tripOtp" style="display:none;text-align:center;background:#fff;padding:10px;border-radius:8px"><b>🚚 Trip OTP: <span id="tripOtpCode"></span></b><br><span style="font-size:12px">Ha OTP Driver la Trip chya veli sanga!</span></p>
 </div>
-
 <input placeholder="कुठून?">
 <label>कुठून - मजला?</label>
 <select id="fromFloor" onchange="calc()"><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6+</option></select>
@@ -72,7 +74,18 @@ label{font-weight:bold;font-size:14px}
 <select id="toLift" onchange="calc()"><option value="0">Ho</option><option value="1">Nahi</option></select>
 <input type="date">
 <button class="btn" id="bookBtn" style="background:#25D366" onclick="bookNow()" disabled>🔒 OTP Verify kelyavar Book honar</button>
-<p style="text-align:center;font-size:12px;color:#888">OTP Verify nasel tar Trip chalu honar nahi!</p>
+<button class="btn" style="background:#0d3b2e;margin-top:10px" onclick="callForBudget()">📞 Rate Jast Vatatay? Call Kara - Budget Madhe Karun Deu!</button>
+</div>
+
+<!-- CUSTOMER JATANA THAMBAVAYCHA POPUP - Discount NAI, fakt bolna -->
+<div class="popup" id="exitPopup">
+<div>
+<h2>✋ Thamba Sir!</h2>
+<p>Dusrikade jau naka! Tumcha shifting amhich karnar!</p>
+<p><b>Tumcha Budget kay ahe?</b><br>Call kara - tumchya budget madhe karun deu!</p>
+<button class="btn" style="background:#0d3b2e" onclick="window.location.href='tel:+918378954704'">📞 Call Kara - Budget Sanga</button>
+<button class="btn" style="background:#888;margin-top:8px" onclick="closePopup()">Nako, Pudhe Ja</button>
+</div>
 </div>
 
 <div class="float-label">Customer Care</div>
@@ -81,18 +94,24 @@ label{font-weight:bold;font-size:14px}
 
 <script>
 let items=["Bed Single","Bed Double","Bed King Size","Mattress Single","Mattress Double","Ushi / Pillow","Blanket / Rajai","Bedsheet / Chadar","Bedside Lamp","Bean Bag","Jhula / Swing","Almari Wooden","Almari Steel","Almari 2 Door","Almari 3 Door","Dressing Table","Mirror / Arsa","Side Table","Study Table","Book Shelf","Wardrobe","Shoe Rack","Safe / Tijori","Sofa 3 Seater","Sofa 2 Seater","Sofa Single","Sofa Cum Bed","Centre Table","TV 32 inch","TV 43 inch","TV 55 inch","TV 65 inch","TV Stand","Pooja Mandir Chhota","Pooja Mandir Motha","Showpiece","Curtain / Parda","Carpet / Satranji","Fan Ceiling","Fan Table","Wall Clock","Photo Frame","Torch","Extension Board","Fridge Single Door","Fridge Double Door","Fridge Mini","Gas Stove 2 Burner","Gas Stove 4 Burner","Gas Cylinder / Slender","Gas Cylinder Chhota","Gas Lighter","Mixer / Grinder","Bhande Set","Dabba Set","Pressure Cooker","Kadhai","Tawa","Dining Table 4 Seater","Dining Table 6 Seater","Khurchi Plastic","Khurchi Wooden","Water Filter / RO","Water Drum 200L","Water Drum 500L","Water Tank / Sintex Tanki","Cooler","Microwave / Oven","Chimney","Dishwasher","Toaster","Dustbin / Kachra Dabba","Washing Machine Front","Washing Machine Top","AC Split","AC Window","Inverter + Battery","Inverter Battery","UPS","Stabilizer","Iron / Istri","Vacuum Cleaner","Geyser","Bathroom Stool","Bucket / Badli","Mug","Pipe","Motor","Suitcase Chhoti","Suitcase Medium","Suitcase Mothi","Peti / Trunk Loha","Peti / Trunk Plastic","Kapdach Bag","School Bag","Travel Bag","Gunny Bags / Pote","Caret / Crate Plastic","Caret / Crate Wooden","Kokri / Tokri","Basket Kapde","Pani Bottle 20L Jar","Pani Bottle 1L","Water Can","Books / Pustake","Cycle Chhoti","Cycle Mothi","Bike","Scooter","Helmet","Computer","Laptop","Printer","Office Table","Office Chair","Baby Bed / Palna","Aquarium","Flower Pots / Kundi","Boxes / Carton","Drum Plastic","Broom / Zhadu","Ladder / Shidi","Sewing Machine","Harmonium","Tabla","Guitar","Tarpaulin / Tadpatri","Jhade / Rope","Pet Cage","Dog House","Chhoti Gadi / Car Toy","Truck Toy","JCB Toy","Tractor Toy","Remote Wali Gadi","Battery Wali Gadi","Tricycle / Teen Chaki Cycle","Scooter Chhota Toy","Train Set Toy","Teddy Bear Chhota","Teddy Bear Motha","Doll / Bahuli","Barbie Doll","Soft Elephant","Soft Dog Toy","Soft Rabbit","Pillow Toy","Blocks / Thokle","Lego Set","Puzzle Toy","Shape Sorter","Abacus / Moti","Counting Toys","Drawing Board","Slate","Colour Book","Ball Chhota","Ball Motha","Football","Cricket Bat-Ball","Badminton","Skipping Rope","Ring Toy","Frisbee","Water Gun / Pichkari","Bubble Toy","Kite / Patang","Chhota Drum","Piano Toy / Keyboard","Chhota Harmonium Toy","Jhunka","Kitchen Set Toy","Doctor Set Toy","Tool Set Toy","Baby Walker","Tent House","Chhota Ghar Toy","Lakdi Palna","Loha Palna","Steel Palna","Plastic Palna","Electric Palna / Auto Swing","Battery Palna","Jhula Palna","Cradle Palna","Baby Bed / Baby Cot","Baby Mattress / Gadi","Baby Mosquito Net","Baby Blanket","Baby Stroller / Pram","Baby Carrier","Baby Bath Tub","Baby Chair / High Chair","Baby Potty","Baby Bag","Plastic Chair","Plastic Chair with Handle","Wooden Chair","Wooden Chair with Cushion","Steel Chair","Iron Chair","Folding Chair Plastic","Folding Chair Steel","Folding Chair Wooden","Non-Folding Chair","Folding Stool","Non-Folding Stool","Revolving Chair","Computer Chair","Boss Chair","Baby High Chair","Baby Chair Plastic Chhoti","Study Chair","Beach Chair","Rocking Chair","Garden Chair","Dining Table 4 Seater Wooden","Dining Table 6 Seater Wooden","Dining Table Plastic","Dining Table Glass Top","Folding Table Plastic","Folding Table Steel","Folding Table Wooden","Folding Table Chhota","Non-Folding Table","Folding Study Table","Non-Folding Study Table","Computer Table","Study Table with Drawer","Laptop Table / Bed Table","Centre Table Wooden","Centre Table Glass","Corner Table","Kitchen Table","Gas Table / Stove Table","Kapde Sukavaycha Stand","Cloth Dryer Stand","Folding Cloth Stand","Steel Cloth Stand","Plastic Cloth Stand","Hanger","Hanger Set 6","Hanger Set 12","Kapde Latkavaychi Dori","Cloth Line / Wire","Wall Hanger / Khunti","Almari Hanger Rod","Counter Table","Dukan Rack","Showcase Kach","Weighing Kata","Cash Box","Deep Freezer","Dukan Fridge","Board / Banner","Display Stand","Bill Machine","Dukan Khurchi","Dukan Table","Mandap Saman","Decoration Saman","Speaker Motha","Speaker Chhota","DJ System","DJ Light","Stage Light","Fancy Light","Chair Cover","Table Cover","Flower Decoration","Carpet Lagnacha","Tent / Shamiyana","Cooler Motha","Generator","Mic / Mike","Amplifier","LED Screen","Samai","Ghanta","Kalash","Pooja Thali","Murti Ganpati","Murti Lakshmi","Aarti Book","Havan Kund","Dhoop Stand","Agarbatti Stand","Pooja Asan","Bench","Blackboard","Xerox Machine","Hospital Bed","Wheelchair","Stretcher","Oxygen Cylinder","BP Machine","First Aid Box","School Desk","Teacher Table","White Board","Projector","Printer Motha","Scanner","File Rack","Almirah Office","Drill Machine","Shidi Mothi","Pani Motor","Pipe Set","Sanas","Hammer","Pechkas","Pana Set","Screwdriver Set","Cutter","Welding Machine","Ladder Aluminium","Chaha Cup Set","Taat / Plate Set","Vati Set","Chamcha Set","Kadai Mothi","Kadai Chhoti","Cooker 5L","Cooker 3L","Tawa Motha","Tawa Chhota","Chalni","Polpat / Latne","Chaha Gani","Chaha Kettle","Bottle Set","Tiffin Box","Karchi","Palta","Jhara","Chaku Set","Kisni","Mixer Jar","Bhande Chhote","Bhande Mothi","Dabba Chhota","Dabba Motha","Bambu Shidi","Lakdi Shidi","Loha Shidi","Steel Shidi","Aluminium Shidi","Folding Shidi","Double Side Shidi / A-Shidi","Lamb Shidi 10 Foot","Lamb Shidi 15 Foot","Lamb Shidi 20 Foot","Chhoti Shidi 4 Foot","Chhoti Shidi 5 Foot","Mistri Shidi","Ghamela","Tasla","Phavda","Gharachi Shidi / Jina","Payrya / Steps","Lift","Ramp"];
-let sel={};let discount=0;let basePrice=0;let currentOTP="";let otpVerified=false;let timerInt;
+let sel={};let currentOTP="";let otpVerified=false;let timerInt;let priceViewed=0;let popupShown=false;
 function render(f=""){let h="";items.filter(i=>i.toLowerCase().includes(f.toLowerCase())).forEach(i=>{h+=`<div class="item"><span>${i} - <b>${sel[i]||0}</b></span><span><button onclick="change('${i}',-1)">-</button> <button onclick="change('${i}',1)">+</button></span></div>`});document.getElementById('list').innerHTML=h;}
-function calc(){let total=Object.values(sel).reduce((a,b)=>a+b,0);let ff=parseInt(document.getElementById('fromFloor').value)||0;let tf=parseInt(document.getElementById('toFloor').value)||0;let fl=parseInt(document.getElementById('fromLift').value)||0;let tl=parseInt(document.getElementById('toLift').value)||0;let floorCost=0;if(fl==1)floorCost+=ff*200;if(tl==1)floorCost+=tf*200;basePrice=1500+(total*150)+floorCost;let final=Math.max(500,basePrice-discount);document.getElementById('price').innerText="Rs. "+final+" - Rs. "+(final+1500);if(discount>0){document.getElementById('oldPrice').innerText="Juna Rate: Rs. "+basePrice;}else{document.getElementById('oldPrice').innerText="";}}
-function giveDiscount(amt){discount=amt;calc();document.getElementById('discountMsg').innerText="✅ "+amt+" Rs. Discount lagla!";alert(amt+" Rs. Discount milala! 🎉");}
-function applyCoupon(){let c=document.getElementById('coupon').value.trim().toUpperCase();if(c=="SHIFT500"){giveDiscount(500);}else if(c=="SHIFT1000"){giveDiscount(1000);}else{alert("Coupon chukicha! SHIFT500 try kara");}}
-function sendOTP(){let ph=document.getElementById('custPhone').value.trim();if(ph.length!=10){alert("10 anki Mobile Number taka!");return;}currentOTP=Math.floor(1000+Math.random()*9000).toString();document.getElementById('otpInputArea').style.display="block";document.getElementById('otpMsg').innerText="OTP tumchya WhatsApp var pathavla! (Demo sathi OTP: "+currentOTP+")";document.getElementById('otpMsg').style.color="blue";startTimer();alert("OTP Pathavla! Demo OTP: "+currentOTP+" - Ha OTP 2 min madhe taka!");}
-function startTimer(){let sec=120;clearInterval(timerInt);timerInt=setInterval(()=>{sec--;let m=Math.floor(sec/60);let s=sec%60;document.getElementById('timer').innerText="0"+m+":"+(s<10?"0"+s:s);if(sec<=0){clearInterval(timerInt);currentOTP="";document.getElementById('otpMsg').innerText="❌ OTP Expire zala! Parat OTP Pathva";document.getElementById('otpMsg').style.color="red";}},1000);}
-function verifyOTP(){let entered=document.getElementById('otpInput').value.trim();if(entered==currentOTP && currentOTP!=""){otpVerified=true;clearInterval(timerInt);document.getElementById('otpMsg').innerText="✅ OTP Verify zala! Aata Trip Book karu shakta!";document.getElementById('otpMsg').style.color="green";document.getElementById('tripOtpCode').innerText=currentOTP;document.getElementById('tripOtp').style.display="block";let btn=document.getElementById('bookBtn');btn.disabled=false;btn.innerText="📱 WhatsApp var Book Kara - Trip Chalu Kara";btn.style.background="#25D366";}else{alert("OTP Chukicha ahe! Parat try kara");}}
+function calc(){let total=Object.values(sel).reduce((a,b)=>a+b,0);let ff=parseInt(document.getElementById('fromFloor').value)||0;let tf=parseInt(document.getElementById('toFloor').value)||0;let fl=parseInt(document.getElementById('fromLift').value)||0;let tl=parseInt(document.getElementById('toLift').value)||0;let floorCost=0;if(fl==1)floorCost+=ff*200;if(tl==1)floorCost+=tf*200;let est=1500+(total*150)+floorCost;document.getElementById('price').innerText="Rs. "+est+" - Rs. "+(est+1500);priceViewed=est;saveLead();}
+function saveLead(){let phone=document.getElementById('custPhone').value||"Number takla nahi";let name=document.getElementById('custName').value||"Nav nahi";let saman=document.getElementById('selected').innerText;if(saman=="काही नाही")return;let leads=JSON.parse(localStorage.getItem('shiftgo_leads')||"[]");let last=leads[leads.length-1];let entry=name+" | "+phone+" | "+saman+" | Rs."+priceViewed+" | "+new Date().toLocaleString();if(!last||!last.includes(saman)){leads.push(entry);localStorage.setItem('shiftgo_leads',JSON.stringify(leads));}}
+function showOwner(){if(window.location.search.includes('owner=1')){document.getElementById('adminPanel').style.display='block';let leads=JSON.parse(localStorage.getItem('shiftgo_leads')||"[]");document.getElementById('leadsList').innerHTML=leads.length?leads.map(l=>"<div style='border-bottom:1px solid #ccc;padding:8px;font-size:13px'>"+l+" <br><button onclick=\"window.open('https://wa.me/91'+'"+l.split('|')[1].trim()+"')\">WhatsApp Kara</button></div>").join(""):"Konich gele nahi ajun";}}
+function clearLeads(){localStorage.removeItem('shiftgo_leads');alert("Clear zala");}
+function sendOTP(){let ph=document.getElementById('custPhone').value.trim();if(ph.length!=10){alert("10 anki Mobile Number taka!");return;}currentOTP=Math.floor(1000+Math.random()*9000).toString();document.getElementById('otpInputArea').style.display="block";document.getElementById('otpMsg').innerText="OTP pathavla!";startTimer();alert("Demo OTP: "+currentOTP+" - 2 min madhe taka!");}
+function startTimer(){let sec=120;clearInterval(timerInt);timerInt=setInterval(()=>{sec--;let m=Math.floor(sec/60);let s=sec%60;document.getElementById('timer').innerText="0"+m+":"+(s<10?"0"+s:s);if(sec<=0){clearInterval(timerInt);currentOTP="";document.getElementById('otpMsg').innerText="❌ OTP Expire zala!";}},1000);}
+function verifyOTP(){let entered=document.getElementById('otpInput').value.trim();if(entered==currentOTP && currentOTP!=""){otpVerified=true;clearInterval(timerInt);document.getElementById('otpMsg').innerText="✅ OTP Verify zala!";document.getElementById('tripOtpCode').innerText=currentOTP;document.getElementById('tripOtp').style.display="block";let btn=document.getElementById('bookBtn');btn.disabled=false;btn.innerText="📱 WhatsApp var Book Kara";}else{alert("OTP Chukicha!");}}
 function change(n,d){sel[n]=Math.max(0,(sel[n]||0)+d);render(document.getElementById('search').value);let s=Object.entries(sel).filter(([k,v])=>v>0).map(([k,v])=>k+" x"+v).join(", ");document.getElementById('selected').innerText=s||"काही नाही";calc();}
 function addCustom(){let v=document.getElementById('custom').value.trim();if(!v)return;if(!items.includes(v))items.push(v);sel[v]=1;document.getElementById('custom').value="";render("");change(v,0);}
-function bookNow(){if(!otpVerified){alert("Adhi OTP Verify kara! OTP shivay Trip chalu honar nahi! 🔒");document.getElementById('otpSection').scrollIntoView();return;}let price=document.getElementById('price').innerText;let msg="Namaste ShiftGo! Booking Confirm! Saman: "+document.getElementById('selected').innerText+". Kharch: "+price+". TRIP OTP: "+currentOTP+" - Ha OTP Driver la sangnar. OTP shivay Trip chalu karu naka!";window.open("https://wa.me/918378954704?text="+encodeURIComponent(msg),"_blank");}
-render();calc();
+function callForBudget(){saveLead();alert("Call kara! Amhi tumchya budget madhe karun deu! Tumcha shifting amhich karnar! 🙏");window.location.href='tel:+918378954704';}
+function closePopup(){document.getElementById('exitPopup').style.display='none';}
+function bookNow(){if(!otpVerified){alert("Adhi OTP Verify kara!");return;}let price=document.getElementById('price').innerText;let msg="Namaste ShiftGo! Booking Confirm! Saman: "+document.getElementById('selected').innerText+". Kharch: "+price+". TRIP OTP: "+currentOTP;window.open("https://wa.me/918378954704?text="+encodeURIComponent(msg),"_blank");}
+// Customer jatana thambavna - 40 sec nantar jar Book nahi kela tar
+setTimeout(()=>{if(!otpVerified && !popupShown && Object.keys(sel).length>0){popupShown=true;document.getElementById('exitPopup').style.display='flex';saveLead();}},40000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden && !otpVerified && Object.keys(sel).length>0){saveLead();}});
+render();calc();showOwner();
 </script>
 </body>
 </html>
