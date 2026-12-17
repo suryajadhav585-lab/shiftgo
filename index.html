@@ -3,49 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShiftGo - Pune House Shifting</title>
+<title>ShiftGo - Pune</title>
 <style>
-body{font-family:sans-serif;background:#f5f5f5;margin:0;padding:0}
+body{font-family:sans-serif;background:#f5f5f5;margin:0}
 header{background:#0d3b2e;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:32px} header p{margin:5px}
-.box{background:white;margin:15px;padding:20px;border-radius:15px;box-shadow:0 2px 10px #ddd}
+.box{background:white;margin:15px;padding:20px;border-radius:15px}
 input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-.btn{background:#25D366;color:white;border:none;padding:15px;width:100%;font-size:18px;font-weight:bold;border-radius:10px;cursor:pointer}
-.btn2{background:#0d3b2e;color:white;border:none;padding:12px;width:100%;font-size:16px;border-radius:10px;margin-top:10px;cursor:pointer}
-h2{color:#0d3b2e}
+.btn{background:#0d3b2e;color:white;border:none;padding:15px;width:100%;font-size:18px;font-weight:bold;border-radius:10px}
+.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
+.item button{background:#0d3b2e;color:white;border:none;padding:6px 12px;border-radius:20px}
+h3{color:#0d3b2e;margin-top:20px}
 </style>
 </head>
 <body>
-<header><h1>ShiftGo 🚚</h1><p>घर बदलणे आता सोपे झाले! | Pune House Shifting</p><p>📞 8378954704</p></header>
-
+<header><h1>ShiftGo 🚚</h1><p>घर बदलणे आता सोपे झाले!</p><p>📞 8378954704</p></header>
 <div class="box">
-<h2>📦 मोफत कोट मिळवा</h2>
-<input id="name" placeholder="तुमचे नाव">
-<input id="phone" placeholder="मोबाईल नंबर">
-<input id="from" placeholder="कुठून? (उदा. Wakad)">
-<input id="to" placeholder="कुठे? (उदा. Hinjewadi)">
-<select id="type"><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>Office</option></select>
-<input id="date" type="date">
-<button class="btn" onclick="sendWA()">WhatsApp वर बुकिंग करा 💬</button>
-<button class="btn2" onclick="window.location.href='tel:8378954704'">📞 कॉल करा</button>
+<h2>📦 सामान निवडा</h2>
+<input id="search" placeholder="🔍 शोधा... Sofa, Bed, Fridge..." onkeyup="render(this.value)">
+<div id="list"></div>
+<input id="custom" placeholder="इतर सामान लिहा...">
+<button class="btn" style="background:#ff9800" onclick="addCustom()">+ हे सामान Add करा</button>
+<p><b>निवडलेले:</b> <span id="selected">काही नाही</span></p>
 </div>
-
 <div class="box">
-<h2>का ShiftGo?</h2>
-<p>✅ अनुभवी टीम<br>✅ सुरक्षित पॅकिंग<br>✅ वेळेवर सेवा<br>✅ योग्य किंमत</p>
+<h2>📍 माहिती</h2>
+<input placeholder="तुमचे नाव"><input placeholder="मोबाईल नंबर"><input placeholder="कुठून?"><input placeholder="कुठे?"><input type="date"><button class="btn" onclick="alert('धन्यवाद! आम्ही कॉल करू 📞')">मोफत कोट मिळवा</button>
 </div>
-
 <script>
-function sendWA(){
-let n=document.getElementById('name').value;
-let p=document.getElementById('phone').value;
-let f=document.getElementById('from').value;
-let t=document.getElementById('to').value;
-let ty=document.getElementById('type').value;
-let d=document.getElementById('date').value;
-let msg="Namaskar ShiftGo! Mala Shifting Karaychi Aahe.%0A%0AName: "+n+"%0APhone: "+p+"%0AKuthun: "+f+"%0AKuthe: "+t+"%0AFlat: "+ty+"%0ATarikh: "+d;
-window.open("https://wa.me/918378954704?text="+msg,"_blank");
-}
+let items=[
+"Bed / Palang","Mattress / Gadi","Ushi / Pillow","Blanket / Rajai","Almari / Cupboard","Dressing Table","Side Table","Study Table",
+"Sofa Set","TV","TV Stand","Centre Table","Pooja Mandir","Showpiece","Curtain / Parda","Carpet","Fan","Wall Clock",
+"Fridge","Gas Stove / Shigdi","Gas Cylinder","Mixer","Bhande / Bhandi","Dabba Set","Dining Table","Khurchi / Chair","Water Filter",
+"Washing Machine","AC","Cooler","Inverter","Iron / Istri","Vacuum Cleaner",
+"Books / Pustake","Kapde Bag","Cycle","Bike","Helmet","Computer / Laptop","Printer","Office Table","Scooter","Baby Bed","Aquarium","Flower Pots","Boxes / Carton"];
+let sel={};
+function render(f=""){let h="";items.filter(i=>i.toLowerCase().includes(f.toLowerCase())).forEach(i=>{h+=`<div class="item"><span>${i} - <b>${sel[i]||0}</b></span><span><button onclick="change('${i}',-1)">-</button> <button onclick="change('${i}',1)">+</button></span></div>`});document.getElementById('list').innerHTML=h;}
+function change(n,d){sel[n]=Math.max(0,(sel[n]||0)+d);render(document.getElementById('search').value);let s=Object.entries(sel).filter(([k,v])=>v>0).map(([k,v])=>k+" x"+v).join(", ");document.getElementById('selected').innerText=s||"काही नाही";}
+function addCustom(){let v=document.getElementById('custom').value.trim();if(!v)return;if(!items.includes(v))items.push(v);sel[v]=1;document.getElementById('custom').value="";render("");change(v,0);alert(v+" Add zala ✅");}
+render();
 </script>
 </body>
 </html>
